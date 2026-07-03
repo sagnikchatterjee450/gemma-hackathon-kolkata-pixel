@@ -857,7 +857,15 @@ export default function Home() {
                       <XAxis domain={[0, 100]} type="number" />
                       <YAxis dataKey="topic" type="category" width={72} />
                       <Tooltip />
-                      <Bar dataKey="value" radius={[0, 6, 6, 0]} onClick={(data) => setMasteryFocus(data.topic)}>
+                      <Bar
+                        dataKey="value"
+                        radius={[0, 6, 6, 0]}
+                        onClick={(data: unknown) => {
+                          const entry = data as { topic?: string; payload?: { topic?: string } };
+                          const topic = entry?.topic ?? entry?.payload?.topic;
+                          if (typeof topic === "string") setMasteryFocus(topic);
+                        }}
+                      >
                         {masteryData.map((entry) => (
                           <Cell fill={entry.color} key={entry.topic} />
                         ))}
