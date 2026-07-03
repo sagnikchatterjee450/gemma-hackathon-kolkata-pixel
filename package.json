@@ -1,0 +1,21 @@
+{
+  "name": "ruralai-teacher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered teacher for rural students using Kaggle ML, Gemma, Next.js, and FastAPI.",
+  "scripts": {
+    "dev": "npm --workspace frontend run dev",
+    "build": "npm --workspace frontend run build",
+    "start": "npm --workspace frontend run start",
+    "lint": "npm --workspace frontend run lint",
+    "backend:dev": "uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0",
+    "python": ">=3.11"
+  }
+}
